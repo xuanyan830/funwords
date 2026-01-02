@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Press Start 2P', cursive;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #1a1a2e;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #1a1a2e;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 扫描线滤镜效果 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 像素边框样式 */
+.pixel-border {
+  border: 4px solid #2CE8A2;
+  box-shadow:
+    4px 4px 0 #2CE8A2,
+    -2px -2px 0 #2CE8A2;
+}
+
+.pixel-border-danger {
+  border: 4px solid #FF4D4D;
+  box-shadow:
+    4px 4px 0 #FF4D4D,
+    -2px -2px 0 #FF4D4D;
+}
+
+/* 像素按钮样式 */
+.pixel-btn {
+  border: 4px solid #2CE8A2;
+  padding: 12px 24px;
+  background: #1a1a2e;
+  color: #2CE8A2;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.1s;
+  box-shadow: 4px 4px 0 #2CE8A2;
+}
+
+.pixel-btn:hover {
+  background: #2CE8A2;
+  color: #1a1a2e;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #2CE8A2;
+}
+
+.pixel-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/* 屏幕抖动动画 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* 像素闪光动画 */
+@keyframes pixelFlash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.pixel-flash {
+  animation: pixelFlash 0.2s ease-in-out 3;
+}
